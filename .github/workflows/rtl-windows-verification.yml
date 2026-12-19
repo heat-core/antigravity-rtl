@@ -1,0 +1,68 @@
+name: RTL native Windows candidate verification
+on:
+  push:
+    branches:
+      - chatgpt-codex/rtl-windows-verification
+permissions:
+  contents: read
+jobs:
+  native-windows:
+    runs-on: windows-2025
+    timeout-minutes: 7
+    steps:
+      - name: Verify exact source and native Windows PowerShell wrappers
+        shell: powershell
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          RTL_CANDIDATE_COMMIT: '3081c194835fab5d7edca2b98459c6555adc2624'
+          RTL_CANDIDATE_TREE: '403b1981a17536395c1d8609baa5f4d8765ffe66'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:RUNNER_OS -ne 'Windows' -or $PSVersionTable.PSEdition -ne 'Desktop') {
+            throw 'Expected native Windows PowerShell Desktop.'
+          }
+          Write-Host "OS: $([Environment]::OSVersion.VersionString); runner image: $env:ImageOS / $env:ImageVersion"
+          Write-Host "PowerShell: $($PSVersionTable.PSVersion)"
+          & py -3 --version
+          if ($LASTEXITCODE -ne 0) { throw 'No working Python launcher' }
+          $source = Join-Path $env:RUNNER_TEMP 'antigravity rtl candidate'
+          git clone --quiet --no-tags --single-branch --branch chatgpt-codex/rtl-2.0.0-rc.1 https://github.com/heat-core/antigravity-rtl.git $source
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate clone failed' }
+          $actual = git -C $source rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $actual -ne $env:RTL_CANDIDATE_COMMIT) { throw 'Candidate SHA changed' }
+          $actualTree = git -C $source rev-parse 'HEAD^{tree}'
+          if ($LASTEXITCODE -ne 0 -or $actualTree -ne $env:RTL_CANDIDATE_TREE) { throw 'Candidate tree changed' }
+          Write-Host "Candidate $actual / tree $actualTree"
+          Push-Location -LiteralPath $source
+          try {
+            & py -3 scripts/build.py check
+            if ($LASTEXITCODE -ne 0) { throw 'Generated candidate validation failed' }
+            & py -3 -m unittest discover -s tests -p test_cli.py -v
+            if ($LASTEXITCODE -ne 0) { throw 'Native Windows Python fixture suite failed' }
+          } finally { Pop-Location }
+          $project = Join-Path $env:RUNNER_TEMP 'RTL project with spaces'
+          $null = New-Item -Path $project -ItemType Directory
+          $sentinel = Join-Path $project 'GEMINI.md'
+          [IO.File]::WriteAllText($sentinel, 'unrelated fixture rule')
+          $target = Join-Path $project '.agents\rules\antigravity-rtl.md'
+          $install = Join-Path $source 'scripts\install.ps1'
+          $restore = Join-Path $source 'scripts\uninstall.ps1'
+          & $install -Workspace $project -DryRun
+          if ($LASTEXITCODE -ne 0 -or (Test-Path (Join-Path $project '.agents'))) { throw 'Dry run wrote files or failed' }
+          & $install -Workspace $project
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $target)) { throw 'Wrapper install failed' }
+          & py -3 (Join-Path $source 'scripts\rtl.py') status --workspace $project
+          if ($LASTEXITCODE -ne 0) { throw 'Status failed' }
+          & $restore -Workspace $project -DryRun
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $target)) { throw 'Wrapper dry-run restore failed' }
+          & $restore -Workspace $project
+          if ($LASTEXITCODE -ne 0 -or (Test-Path -LiteralPath $target)) { throw 'Wrapper restore failed' }
+          $original = [byte[]]@(79,108,100,13,10,255)
+          [IO.File]::WriteAllBytes($target, $original)
+          & $install -Workspace $project -Replace
+          if ($LASTEXITCODE -ne 0) { throw 'Wrapper explicit replace failed' }
+          & $restore -Workspace $project
+          if ($LASTEXITCODE -ne 0) { throw 'Wrapper rollback failed' }
+          if ([Convert]::ToBase64String([IO.File]::ReadAllBytes($target)) -ne [Convert]::ToBase64String($original)) { throw 'Original bytes not restored' }
+          if ([IO.File]::ReadAllText($sentinel) -ne 'unrelated fixture rule') { throw 'Unrelated project rule changed' }
+          Write-Host 'PASS: no-write planning, native install/status, dry-run removal, uninstall, byte-exact restore, unrelated rule unchanged. No real Antigravity installation used.'
