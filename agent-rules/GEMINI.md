@@ -1,10 +1,5 @@
-# Antigravity Agent Configuration (GEMINI.md)
+# Optional reference (not installed)
 
-## دستورالعمل نگارش فارسی و راست‌چین‌سازی (Persian/Arabic RTL)
-
-- در تمامی پاسخ‌های فارسی و عربی:
-  ۱. متن‌های توضیحی را داخل `<div dir="rtl" style="text-align: right; direction: rtl; unicode-bidi: plaintext;">` قرار دهید.
-  ۲. در لیست‌ها از ارقام فارسی (۱، ۲، ۳) استفاده کنید.
-  ۳. هیچ سطری را با کلمه انگلیسی، علامت پرانتز یا مسیر فایل شروع نکنید.
-  ۴. شناسه‌های کد، متدها و نام فایل‌ها را درون بک‌تیک یا `<span dir="ltr">` ایزوله کنید.
-  ۵. بلوک‌های کد (` ```python `, ` ```bash `) و نمودارهای Mermaid باید بیرون تگ راست‌چین باقی بمانند.
+For a project-local writing preference, use `persian-rtl.md` and the documented
+workspace installer. Never replace a user's existing GEMINI.md with this example.
+The writing rule is optional and independent from the visual preview.

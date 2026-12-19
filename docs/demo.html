@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity RTL | Offline preview</title><style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}*{box-sizing:border-box}
+body{max-width:850px;padding:2rem 1.5rem;margin:auto;color:#18243b;background:#f8f8fb}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem}h1{font-size:1.45rem}
+button{background:#283e69;border:0;border-radius:.4rem;color:white;padding:.7rem 1rem;cursor:pointer}
+main{padding:1.5rem;border:1px solid #a5b2c6;border-radius:.75rem;background:#fff;line-height:1.8}
+pre{background:#edf0f6;padding:.65rem 1rem;border-radius:.3rem;overflow:auto}code{color:#2a4778}
+footer{font-size:.9rem}a{color:#254c94}button:focus-visible{outline:3px solid #b25912;outline-offset:2px}
+</style></head><body>
+<header><h1>Antigravity RTL · offline preview</h1><button type="button" id="toggle" aria-pressed="false">Enable preview</button></header>
+<p>This is a synthetic message layout, not a screenshot of the IDE.</p>
+<main class="rendered-markdown" aria-label="Synthetic chat">
+<p lang="fa">برای بررسی پاسخ، دستور <code>git status</code> را اجرا کن. (نسخه ۲)</p>
+<p lang="ar">يمكنك قراءة النتيجة هنا: <code>status = 200</code>.</p>
+<p>A separate English paragraph keeps its left-to-right direction.</p>
+<ul><li lang="fa">گام اول: فایل <code>report.md</code> را باز کن.</li><li>Step two: check the response.</li></ul>
+<pre><code>if (status === 200) {
+  show("OK");
+}</code></pre>
+</main>
+<p id="result" aria-live="polite">Preview is off.</p>
+<footer>Local only · system fonts · no sign-in or network requests</footer>
+<script>
+const button = document.getElementById("toggle"), label = document.getElementById("result");
+button.addEventListener("click", () => {
+  button.disabled = true;
+  const file = document.createElement("script"); file.src = "../scripts/devtools-snippet.js";
+  file.onload = () => {
+    const enabled = Boolean(window[Symbol.for("org.heat-core.antigravity-rtl.session.v2")]);
+    button.setAttribute("aria-pressed", String(enabled));
+    button.textContent = enabled ? "Disable preview" : "Enable preview";
+    label.textContent = enabled ? "Preview is on." : "Preview is off.";
+    file.remove(); button.disabled = false;
+  };
+  file.onerror = () => { label.textContent = "Couldn't load the bundled snippet. Extract the complete ZIP first."; file.remove(); button.disabled = false; };
+  document.head.appendChild(file);
+});
+</script></body></html>

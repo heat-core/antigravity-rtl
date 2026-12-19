@@ -18,3 +18,8 @@ $RECYCLE.BIN/
 node_modules/
 dist/
 build/
+
+# Local verification only
+__pycache__/
+*.py[cod]
+.venv/
