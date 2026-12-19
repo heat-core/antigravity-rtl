@@ -14,8 +14,8 @@ jobs:
         shell: powershell
         env:
           PYTHONDONTWRITEBYTECODE: '1'
-          RTL_CANDIDATE_COMMIT: '3081c194835fab5d7edca2b98459c6555adc2624'
-          RTL_CANDIDATE_TREE: '403b1981a17536395c1d8609baa5f4d8765ffe66'
+          RTL_CANDIDATE_COMMIT: 'ff7ccb74b06390bfc1d512eefb3349e1d039498e'
+          RTL_CANDIDATE_TREE: '00f29296e7434824d02c88b6e84d96f05d36e66c'
         run: |
           $ErrorActionPreference = 'Stop'
           if ($env:RUNNER_OS -ne 'Windows' -or $PSVersionTable.PSEdition -ne 'Desktop') {
