@@ -1,5 +1,13 @@
 # Changes
 
+## 2.0.0-rc.2 · not published
+
+- Report the marketed IDE version separately from workbench/package identifiers.
+  Verified against the official 2.10.0 Linux distribution; no compatibility or
+  UI acceptance is implied by package metadata.
+- Record native Windows PowerShell fixture evidence separately from the still
+  open real-IDE chat and rule-discovery gate.
+
 ## 2.0.0-rc.1 · not published
 
 **Breaking:** Installation no longer modifies shipped IDE assets, user-global rules

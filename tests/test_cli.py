@@ -156,7 +156,32 @@ class Installer(unittest.TestCase):
         prod.write_text('{"nameLong":"Antigravity IDE","version":"test-only"}')
         r = self.script("compat.py", "--app", str(self.ws))
         self.assertEqual(r.returncode, 2)
-        self.assertEqual(json.loads(r.stdout), {"product_name":"Antigravity IDE","product_version":"test-only","package_version":"test-engine","certified":False,"core_patch_allowed":False})
+        self.assertEqual(json.loads(r.stdout), {
+            "product_name": "Antigravity IDE",
+            "product_version": None,
+            "workbench_version": "test-only",
+            "package_version": "test-engine",
+            "workbench_commit": None,
+            "certified": False,
+            "core_patch_allowed": False,
+        })
+
+    def test_probe_reports_official_ide_separately_from_engine(self):
+        # Only the public identity keys observed in the official 2.10.0 bundle.
+        (self.ws / "product.json").write_text(json.dumps({
+            "nameLong": "Antigravity IDE", "ideVersion": "2.10.0",
+            "version": "1.107.0", "commit": "e712547946e22d9e25f4b8d2c262da5f6862ac8b",
+        }))
+        (self.ws / "package.json").write_text('{"version":"1.107.0"}')
+        r = self.script("compat.py", "--app", str(self.ws))
+        self.assertEqual(r.returncode, 2)
+        d = json.loads(r.stdout)
+        self.assertEqual(d["product_version"], "2.10.0")
+        self.assertEqual(d["workbench_version"], "1.107.0")
+        self.assertEqual(d["package_version"], "1.107.0")
+        self.assertEqual(d["workbench_commit"], "e712547946e22d9e25f4b8d2c262da5f6862ac8b")
+        self.assertFalse(d["certified"])
+        self.assertFalse(d["core_patch_allowed"])
 
     def test_generated_artifact_and_versions(self):
         self.assertEqual(self.script("build.py", "check").returncode, 0)

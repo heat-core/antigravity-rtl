@@ -1,7 +1,7 @@
 # Antigravity RTL
 
 Read Persian and Arabic chat paragraphs in their natural direction without flipping the
-English paragraph or command below them. **2.0.0-rc.1** is an independent, offline
+English paragraph or command below them. **2.0.0-rc.2** is an independent, offline
 release candidate, not a Google product or an IDE extension. No login, remote font,
 global configuration edit, or application-file patch.
 
@@ -76,7 +76,7 @@ Exit 0 = completed or no change, 2 = refused/invalid, with a reason on stderr.
 
 PowerShell convenience wrappers accept `-Workspace "PROJECT"`, `-DryRun` and, for
 install only, `-Replace`. They delegate to the same Python CLI. Native Windows
-acceptance is **pending**; the direct CLI is the reference.
+fixture acceptance is [recorded](docs/verification.md); real IDE acceptance is **pending**.
 
 ## Upgrading from 1.1.x
 
@@ -89,8 +89,9 @@ Old entry point `scripts/install-permanent.py` returns a clear refusal without w
 
 To gather version evidence, optionally run `python3 scripts/compat.py --app
 "/path/to/resources/app"` on the metadata from **your own** install. This read-only
-probe reports product/package identifiers; the package version may be an engine
-version. No build is certified yet, so the probe returns exit 2 even for a recognized
+probe reports the IDE version separately from workbench and package versions.
+An unset IDE version is shown as null, never inferred from the workbench. No build
+is certified yet, so the probe returns exit 2 even for a recognized
 product. It does not enable a core patch. Confirm the actual IDE version in About.
 
 ## Development

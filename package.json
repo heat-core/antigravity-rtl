@@ -1,6 +1,6 @@
 {
   "name": "antigravity-rtl",
-  "version": "2.0.0-rc.1",
+  "version": "2.0.0-rc.2",
   "private": true,
   "description": "Reversible local RTL chat preview and optional workspace writing rule",
   "license": "MIT",

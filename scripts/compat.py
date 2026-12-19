@@ -6,11 +6,18 @@ from pathlib import Path
 import sys
 from rtl import Refused, read, regular
 
+KNOWN_PRODUCTS = {"antigravity", "antigravity ide", "antigravity-ide"}
+
+
+def field(obj, key):
+    value = obj.get(key)
+    return value.strip() if isinstance(value, str) and value.strip() else None
+
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--app", type=Path, required=True, help="local resources/app directory")
-    args = p.parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--app", type=Path, required=True, help="local resources/app directory")
+    args = parser.parse_args()
     try:
         if not regular(args.app, directory=True):
             raise Refused("Select an existing resources/app directory.")
@@ -18,14 +25,20 @@ def main():
         pkg = json.loads(read(args.app / "package.json") or b"null")
         if not isinstance(prod, dict) or not isinstance(pkg, dict):
             raise Refused("Required product/package metadata missing.")
-        names = [prod.get(k) for k in ("nameLong", "nameShort", "applicationName")]
-        if not any(isinstance(s,str) and "antigravity" in s.casefold() for s in names):
+        names = (field(prod, key) for key in ("nameLong", "nameShort", "applicationName"))
+        name = next((name for name in names if name and name.casefold() in KNOWN_PRODUCTS), None)
+        if name is None:
             raise Refused("Unrecognized product; no changes.")
-        print(json.dumps({"product_name":next(s for s in names if isinstance(s,str) and "antigravity" in s.casefold()),
-                          "product_version":prod.get("antigravityVersion") or prod.get("version"),
-                          "package_version":pkg.get("version"), "certified":False,
-                          "core_patch_allowed":False}, ensure_ascii=True))
-        return 2  # release candidate has no certified IDE build yet
+        print(json.dumps({
+            "product_name": name,
+            "product_version": field(prod, "ideVersion") or field(prod, "antigravityVersion"),
+            "workbench_version": field(prod, "version"),
+            "package_version": field(pkg, "version"),
+            "workbench_commit": field(prod, "commit"),
+            "certified": False,
+            "core_patch_allowed": False,
+        }))
+        return 2  # no launch or live IDE acceptance is implied
     except (OSError, ValueError) as exc:
         print(f"Antigravity RTL: {exc}", file=sys.stderr)
         return 2

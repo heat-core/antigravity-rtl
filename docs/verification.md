@@ -1,15 +1,15 @@
 # Verification and release gate
 
-Candidate: **2.0.0-rc.1**. No GitHub tag, Release, CI job, or vendor certification
+Candidate: **2.0.0-rc.2**. No GitHub tag, Release, CI job, or vendor certification
 is implied by this package.
 
 | Path | Evidence for this candidate | Boundary |
 | --- | --- | --- |
-| Workspace CLI on Linux x86-64, CPython 3.12.16 | Real CLI subprocesses; 16 fixture tests for clean install, no-write planning, conflicts, original-byte/mode restore, corrupt receipt, interrupted transitions, symlink refusal and legacy guard | Disposable local projects, never a real user config |
+| Workspace CLI on Linux x86-64, CPython 3.12.16 | Real CLI subprocesses; 17 fixture tests for clean install, no-write planning, conflicts, original-byte/mode restore, corrupt receipt, interrupted transitions, symlink refusal and legacy guard | Disposable local projects, never a real user config |
 | Chat rendering in Chrome for Testing 159.0.8154.112 on Linux | 5 browser tests; offline synthetic FA/AR/EN, code, list, inserted/edited/moved DOM, existing direction, conflict, unrecognized layout and exact toggle-off restoration | Real browser engine, **not** a live IDE or real chat |
-| Windows PowerShell wrappers | Source checked; common Python implementation | Native Windows and locked-file behavior not verified |
+| Windows PowerShell wrappers | Prior RC validated on [Windows Server 2025 hosted runner](https://github.com/heat-core/antigravity-rtl/actions/runs/50550896740), Windows PowerShell 5.1, CPython 3.15.3; exact candidate rerun is linked from the draft PR | Disposable fixtures, not an Antigravity Windows installation |
 | macOS/other browsers and operating systems | Not tested | Do not list as supported yet |
-| Live Antigravity IDE build and workspace rule discovery | No current build verified | Require a named build, exact OS, and acceptance log before stable |
+| Official Antigravity IDE 2.10.0 for Linux x64 | Read-only product metadata: IDE 2.10.0, workbench/package 1.107.0; official version command ran | The cloud execution environment could not open a graphical session; no live rule discovery or chat rendering verified |
 
 ## Reproduce from a clean extracted ZIP
 
@@ -33,7 +33,7 @@ a runtime dependency. On Windows substitute `py -3` for `python3`.
 To create a candidate archive (a **new** destination file is required):
 
 ```sh
-python3 scripts/build.py zip --out antigravity-rtl-2.0.0-rc.1.zip
+python3 scripts/build.py zip --out antigravity-rtl-2.0.0-rc.2.zip
 ```
 
 Fixed entry timestamps, sorted file list, no host paths. Compare the SHA-256 of

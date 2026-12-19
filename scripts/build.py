@@ -7,7 +7,7 @@ import sys
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "2.0.0-rc.1"
+VERSION = "2.0.0-rc.2"
 PAYLOAD = [
     "LICENSE", "README.md", "CHANGELOG.md", "package.json", "docs/guide-fa.md",
     "docs/verification.md", "docs/demo.html", "docs/demo-before.png", "docs/demo-after.png",

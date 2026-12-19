@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 RULE = Path(__file__).resolve().parents[1] / "agent-rules" / "persian-rtl.md"
-VERSION = "2.0.0-rc.1"
+VERSION = "2.0.0-rc.2"
 LIMIT = 256 * 1024
 
 
