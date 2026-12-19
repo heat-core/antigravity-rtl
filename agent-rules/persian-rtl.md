@@ -1,59 +1,12 @@
-# Persian RTL & BiDi Best Practices for AI Agents
-
-این فایل راهنمای استایل و دستورالعمل قطعی برای تولید متن‌های فارسی و عربی در محیط هوش مصنوعی Google Antigravity IDE است تا از پرش علائم نگارشی، برعکس شدن پرانتزها و بی‌نظمی متن‌های ترکیبی انگلیسی و فارسی جلوگیری شود.
-
 ---
-
-## ۱. قوانین اصلی نگارش فارسی
-
-هنگام پاسخ‌دهی به زبان فارسی، همیشه موارد زیر را رعایت کنید:
-
-### الف) شماره‌گذاری لیست‌ها
-- **همیشه از ارقام فارسی** (`۱.`, `۲.`, `۳.`) استفاده کنید، نه ارقام انگلیسی (`1.`, `2.`, `3.`).
-  - ❌ نادرست: `1. بررسی ایده اصلی` (مرورگر سطر را به صورت LTR آغاز کرده و پرانتزها و نقطه‌ها را برعکس می‌کند).
-  - ✅ درست: `۱. بررسی ایده اصلی`
-- در لیست‌های بدون شماره (Bullet points)، بعد از علامت `-` یا `*` بلافاصله کاراکتر فارسی قرار دهید.
-
-### ب) جایگذاری کلمات انگلیسی و شناسه‌های کد
-- **هرگز سطر یا آیتم لیست را با کلمه انگلیسی، پرانتز یا مسیر فایل آغاز نکنید.**
-  - ❌ نادرست: `* (Introspection) لایه شناسایی محیط`
-  - ✅ درست: `* **لایه شناسایی محیط** (Introspection):`
-- مسیرهای اندپوینت، توابع و متغیرها را داخل بک‌تیک قرار دهید یا به خط مستقل منتقل کنید:
-  - ❌ نادرست: `با تابع find_max(numbers) بزرگ‌ترین عدد را برگردانید.`
-  - ✅ درست: `با استفاده از تابع `find_max(numbers)`، بزرگ‌ترین عدد موجود در لیست را برگردانید.`
-
-### ج) استفاده از کانتینر راست‌چین صریح (HTML RTL Wrapper)
-- تمام بخش‌های متنی فارسی را درون تگ زیر قرار دهید:
-```html
-<div dir="rtl" style="text-align: right; direction: rtl; unicode-bidi: plaintext;">
-
-متن، تیترها و توضیحات فارسی شما در اینجا...
-
-</div>
-```
-
-### د) بلوک‌های کد و نمودارها
-- بلوک‌های کد سه کوتیشن (` ```python ` یا ` ```bash `) و نمودارهای Mermaid باید **خارج از تگ RTL** قرار گیرند تا جهت طبیعی چپ‌به‌راست خود را حفظ کنند.
-
+trigger: always_on
 ---
+# Persian and Arabic mixed-direction prose
 
-## نمونه مقایسه
-
-### ❌ قالب‌بندی غلط (باعث به‌هم‌ریختگی BiDi می‌شود):
-```markdown
-1. (API) یک سرویس است که با POST /prompt کار میکند.
-* core/exceptions.py (0 بایت)
-```
-
-### ✅ قالب‌بندی استاندارد و بی‌نقص:
-```markdown
-<div dir="rtl" style="text-align: right; direction: rtl; unicode-bidi: plaintext;">
-
-۱. **سرویس وب** (API):
-این سرویس از طریق اندپوینت زیر پردازش را آغاز می‌کند:
-`POST /prompt`
-
-* فایل `core/exceptions.py` (حجم: ۰ بایت): بدون محتوا رها شده است.
-
-</div>
-```
+When writing a requested Persian or Arabic explanation, use ordinary Markdown
+paragraphs. When natural, begin a sentence with a word in the requested language.
+Use inline code for literal paths, commands, and identifiers; keep fenced code,
+URLs, JSON, and numbers inside code unchanged. Use real Markdown lists rather
+than replacing list markers with decorative digits. Preserve quotations, user
+formatting requests, and the language they chose. Do not insert invisible
+direction controls, force HTML wrappers, or rewrite source files for typography.

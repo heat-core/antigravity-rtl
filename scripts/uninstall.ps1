@@ -1,21 +1,10 @@
-# Antigravity RTL - Uninstaller
-Write-Host "Restoring Antigravity IDE backup stylesheets..." -ForegroundColor Cyan
-
-$AppData = $env:LOCALAPPDATA
-$IdeDir = Join-Path $AppData "Programs\Antigravity IDE\resources\app\out"
-
-$CssTargets = @(
-    (Join-Path $IdeDir "jetskiAgent\main.css"),
-    (Join-Path $IdeDir "jetskiMain.tailwind.css"),
-    (Join-Path $IdeDir "vs\workbench\workbench.desktop.main.css")
-)
-
-foreach ($target in $CssTargets) {
-    $bak = $target + ".bak"
-    if (Test-Path $bak) {
-        Copy-Item -Path $bak -Destination $target -Force
-        Write-Host "[✓] Restored: $target" -ForegroundColor Green
-    }
-}
-
-Write-Host "Uninstallation completed. Please reload Antigravity IDE." -ForegroundColor Green
+[CmdletBinding()]
+param([Parameter(Mandatory=$true)][Alias('TargetWorkspace')][string]$Workspace, [switch]$DryRun)
+$ErrorActionPreference = 'Stop'
+$cli = Join-Path $PSScriptRoot 'rtl.py'
+$argv = @($cli, 'restore', '--workspace', $Workspace)
+if ($DryRun) { $argv += '--dry-run' }
+if (Get-Command py -ErrorAction SilentlyContinue) { & py -3 @argv }
+elseif (Get-Command python -ErrorAction SilentlyContinue) { & python @argv }
+else { Write-Error 'Python 3 is required. No files were changed.' }
+exit $LASTEXITCODE

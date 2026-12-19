@@ -1,122 +1,20 @@
-/**
- * Antigravity RTL - CSS Stylesheet for Google Antigravity IDE
- * Author: Farbod Jolani (heat-core)
- * License: MIT
- * Description: Fixes Bidirectional (BiDi) text rendering, punctuation flipping,
- *              and mixed English/Persian/Arabic alignment in Antigravity IDE.
- */
-
-/* Import modern Vazirmatn font for crisp Persian typography */
-@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
-
-:root {
-  --ag-rtl-font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  --ag-code-font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+/* Antigravity RTL · MIT. Local fonts only. Scope changes to chat content. */
+[data-agr-bidi="auto"] {
+  text-align: start !important;
+  font-family: Vazirmatn, "Segoe UI", Tahoma, sans-serif;
 }
-
-/* ==========================================================================
-   Chat, Scratchpad, and Markdown Text Blocks (RTL Fix)
-   ========================================================================== */
-
-/* Target markdown containers, messages, chat bubbles, and scratchpad content */
-[class*="chat-message"],
-[class*="scratchpad"],
-[class*="rendered-markdown"],
-.monaco-workbench .part.sidebar .chat-container,
-div[data-testid*="chat"],
-.markdown-body {
-  font-family: var(--ag-rtl-font-family);
-}
-
-/* BiDi auto detection & right-to-left for text elements */
-[class*="rendered-markdown"] p,
-[class*="rendered-markdown"] li,
-[class*="rendered-markdown"] h1,
-[class*="rendered-markdown"] h2,
-[class*="rendered-markdown"] h3,
-[class*="rendered-markdown"] h4,
-[class*="rendered-markdown"] h5,
-[class*="rendered-markdown"] h6,
-[class*="rendered-markdown"] blockquote,
-[class*="message-body"] p,
-[class*="message-body"] li,
-.chat-message-content p,
-.chat-message-content li {
-  direction: rtl;
-  text-align: right;
-  unicode-bidi: plaintext;
-  line-height: 1.8;
-  letter-spacing: -0.01em;
-}
-
-/* Ensure ordered and unordered lists display bullets & numbers on the correct side */
-[class*="rendered-markdown"] ul,
-[class*="rendered-markdown"] ol,
-.chat-message-content ul,
-.chat-message-content ol {
-  padding-right: 1.75rem;
-  padding-left: 0.5rem;
-  direction: rtl;
-  text-align: right;
-}
-
-/* Fix table alignment in Persian */
-[class*="rendered-markdown"] table,
-.markdown-body table {
-  direction: rtl;
-  text-align: right;
-  margin: 12px 0;
-  border-collapse: collapse;
-}
-
-[class*="rendered-markdown"] th,
-[class*="rendered-markdown"] td {
-  text-align: right;
-  padding: 8px 12px;
-}
-
-/* ==========================================================================
-   Code Blocks & Preformatted Text (Must ALWAYS Remain LTR)
-   ========================================================================== */
-
-/* Fenced code blocks, inline code, terminal outputs, and Monaco diff editors */
-[class*="rendered-markdown"] pre,
-[class*="rendered-markdown"] code,
-.chat-message-content pre,
-.chat-message-content code,
-pre,
-code,
-kbd,
-samp,
-.monaco-editor,
-.monaco-diff-editor,
-.terminal-outer-container,
-.xterm,
-div.code-block,
-div[class*="code-"] {
-  direction: ltr !important;
-  text-align: left !important;
-  unicode-bidi: normal !important;
-  font-family: var(--ag-code-font-family) !important;
-}
-
-/* Inline code tags inside Persian sentences */
-p code,
-li code,
-td code {
-  display: inline-block;
+:is(.rendered-markdown,.chat-message-content,.message-body,.markdown-body,[data-agr-preview])
+  :is(pre,code,kbd,samp,.mermaid,.monaco-editor,.monaco-diff-editor,.xterm) {
   direction: ltr !important;
   unicode-bidi: isolate !important;
-  padding: 0.15em 0.4em;
-  margin: 0 0.2em;
-  font-size: 0.88em;
-  border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.08);
+  text-align: left !important;
 }
-
-/* Mermaid diagrams must remain strictly LTR */
-.mermaid,
-div[class*="mermaid"] {
-  direction: ltr !important;
-  text-align: center !important;
+:is(ul,ol)[data-agr-bidi="auto"] {
+  padding-inline-start: 1.6em;
+  padding-inline-end: 0;
 }
+/* Nested dir=auto on list items is excluded from the parent’s first-strong scan. */
+:is(ul,ol)[data-agr-bidi="auto"]:has(> li:first-of-type:dir(rtl)) { direction: rtl; }
+:is(ul,ol)[data-agr-bidi="auto"]:has(> li:first-of-type:dir(ltr)) { direction: ltr; }
+/* Leave room for markers on both sides of mixed-language lists. */
+:is(ul,ol)[data-agr-bidi="auto"]:has(> li:dir(rtl)):has(> li:dir(ltr)) { padding-inline: 1.6em; }

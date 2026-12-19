@@ -1,28 +1,16 @@
 {
   "name": "antigravity-rtl",
-  "version": "1.1.0",
-  "description": "Complete Right-to-Left (RTL) and Persian/Arabic support suite for Google Antigravity IDE",
-  "main": "scripts/devtools-snippet.js",
-  "scripts": {
-    "install-permanent": "python scripts/install-permanent.py",
-    "test": "echo \"Ready for Antigravity IDE\" && exit 0"
-  },
+  "version": "2.0.0-rc.1",
+  "private": true,
+  "description": "Reversible local RTL chat preview and optional workspace writing rule",
+  "license": "MIT",
+  "author": "Farbod Jolani (heat-core)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/heat-core/antigravity-rtl.git"
+    "url": "https://github.com/heat-core/antigravity-rtl.git"
   },
-  "keywords": [
-    "antigravity",
-    "antigravity-ide",
-    "gemini",
-    "rtl",
-    "farsi",
-    "persian",
-    "arabic",
-    "bidi",
-    "vazirmatn",
-    "css"
-  ],
-  "author": "Farbod Jolani (heat-core)",
-  "license": "MIT"
+  "scripts": {
+    "test": "python3 -m unittest discover -s tests -p test_cli.py",
+    "check:snippet": "python3 scripts/build.py check"
+  }
 }

@@ -1,0 +1,2 @@
+# The 1.1.0 text snapshots preserve their original whitespace verbatim.
+docs/history/v1.1.0/*.original.txt whitespace=-trailing-space

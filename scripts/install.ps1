@@ -1,21 +1,12 @@
-# Antigravity RTL - One-Click Installer for Windows
 [CmdletBinding()]
-param (
-    [string]$TargetWorkspace = ""
-)
-
-$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$PyInstaller = Join-Path $ScriptDir "install-permanent.py"
-
-if (Get-Command python -ErrorAction SilentlyContinue) {
-    python $PyInstaller
-} else {
-    Write-Host "[!] Python not found in PATH, running direct copy..." -ForegroundColor Yellow
-}
-
-if ($TargetWorkspace -and (Test-Path $TargetWorkspace)) {
-    $TargetRules = Join-Path $TargetWorkspace ".agents\rules"
-    New-Item -ItemType Directory -Path $TargetRules -Force | Out-Null
-    Copy-Item -Path (Join-Path $ScriptDir "..\agent-rules\persian-rtl.md") -Destination (Join-Path $TargetRules "persian-rtl.md") -Force
-    Write-Host "[✓] Workspace rule copied to $TargetRules" -ForegroundColor Green
-}
+param([Parameter(Mandatory=$true)][Alias('TargetWorkspace')][string]$Workspace,
+      [switch]$DryRun, [switch]$Replace)
+$ErrorActionPreference = 'Stop'
+$cli = Join-Path $PSScriptRoot 'rtl.py'
+$argv = @($cli, 'install', '--workspace', $Workspace)
+if ($DryRun) { $argv += '--dry-run' }
+if ($Replace) { $argv += '--replace' }
+if (Get-Command py -ErrorAction SilentlyContinue) { & py -3 @argv }
+elseif (Get-Command python -ErrorAction SilentlyContinue) { & python @argv }
+else { Write-Error 'Python 3 is required. No files were changed.' }
+exit $LASTEXITCODE
